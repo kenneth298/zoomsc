@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Meeting — Meetly</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M9 12a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2zm12 2.5 4-2.3v7.6l-4-2.3z' fill='white'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body class="room-body">
+
+<!-- Pre-join screen -->
+<div class="prejoin" id="prejoin">
+  <div class="box">
+    <h2>Ready to join?</h2>
+    <p>Check your camera and mic, then enter your name.</p>
+    <div class="preview">
+      <video id="previewVideo" autoplay playsinline muted></video>
+      <span id="previewMsg">Camera preview</span>
+    </div>
+    <div class="err" id="prejoinErr"></div>
+    <div class="field">
+      <input id="nameInput" type="text" placeholder="Your name" maxlength="40" autocomplete="name" />
+    </div>
+    <div class="actions" style="justify-content:center;gap:10px;display:flex">
+      <button class="btn btn-ghost" id="toggleCamPre" type="button">Camera: on</button>
+      <button class="btn btn-ghost" id="toggleMicPre" type="button">Mic: on</button>
+    </div>
+    <div style="margin-top:16px">
+      <button class="btn btn-primary btn-lg" id="joinBtn" type="button">Join meeting</button>
+    </div>
+  </div>
+</div>
+
+<!-- Top bar -->
+<div class="room-top">
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span> Meetly</a>
+  <div class="room-meta">
+    <span class="room-code" id="roomCode">—</span>
+    <button class="copy-btn" id="copyLink">Copy link</button>
+    <span class="clock" id="clock">00:00</span>
+  </div>
+</div>
+
+<!-- Stage -->
+<div class="stage">
+  <div class="grid-wrap">
+    <div class="grid" id="grid"><!-- video tiles injected here --></div>
+  </div>
+
+  <!-- Chat panel -->
+  <aside class="panel-side" id="chatPanel">
+    <header><h3>In-call chat</h3><button class="close" data-close="chat">×</button></header>
+    <div class="chat-log" id="chatLog"></div>
+    <form class="chat-input" id="chatForm">
+      <input id="chatText" type="text" placeholder="Send a message" autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+  </aside>
+
+  <!-- Participants panel -->
+  <aside class="panel-side" id="peoplePanel">
+    <header><h3>People (<span id="pcount">1</span>)</h3><button class="close" data-close="people">×</button></header>
+    <ul class="plist" id="plist"></ul>
+  </aside>
+</div>
+
+<!-- Toolbar -->
+<div class="toolbar" id="toolbar">
+  <div class="tool-wrap">
+    <button class="tool active" id="btnMic" title="Mute / unmute">
+      <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg>
+      <span id="micLabel">Mute</span>
+    </button>
+    <div class="devmenu" id="micMenu">
+      <label>Microphone</label>
+      <select id="micSelect"></select>
+    </div>
+  </div>
+
+  <div class="tool-wrap">
+    <button class="tool active" id="btnCam" title="Start / stop video">
+      <svg viewBox="0 0 24 24"><path d="M15 8v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2zm2 2.5 5-3v9l-5-3z"/></svg>
+      <span id="camLabel">Stop video</span>
+    </button>
+    <div class="devmenu" id="camMenu">
+      <label>Camera</label>
+      <select id="camSelect"></select>
+    </div>
+  </div>
+
+  <button class="tool" id="btnShare" title="Share your screen">
+    <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6v2h3v2H7v-2h3v-2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm8 3-4 4h3v3h2v-3h3z"/></svg>
+    <span>Share</span>
+  </button>
+
+  <button class="tool" id="btnChat" title="Chat">
+    <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+    <span>Chat</span>
+  </button>
+
+  <button class="tool" id="btnPeople" title="Participants">
+    <svg viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19a6 6 0 0 1 12 0zm12.5 0a7.5 7.5 0 0 0-1.3-3.2A5 5 0 0 1 21 19z"/></svg>
+    <span>People</span>
+  </button>
+
+  <button class="tool" id="btnSettings" title="Settings">
+    <svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 4-2 .3a7 7 0 0 1-.6 1.6l1.2 1.7-2 2-1.7-1.2a7 7 0 0 1-1.6.6L13.9 21h-2.8l-.3-2a7 7 0 0 1-1.6-.6L7.5 19.6l-2-2 1.2-1.7a7 7 0 0 1-.6-1.6L4 12.9v-2.8l2-.3a7 7 0 0 1 .6-1.6L5.5 6.5l2-2 1.7 1.2a7 7 0 0 1 1.6-.6L11.1 3h2.8l.3 2c.56.15 1.1.35 1.6.6l1.7-1.2 2 2-1.2 1.7c.25.5.45 1 .6 1.6l2 .3z"/></svg>
+    <span>Devices</span>
+  </button>
+
+  <button class="tool leave" id="btnLeave" title="Leave">
+    <svg viewBox="0 0 24 24"><path d="M16 13v-2H7V8l-5 4 5 4v-3zM20 3h-8v2h8v14h-8v2h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg>
+    <span>Leave</span>
+  </button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="room.js"></script>
+</body>
+</html>

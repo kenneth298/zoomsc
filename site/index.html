@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Meetly — Video Meetings</title>
+<meta name="description" content="Simple, private video meetings right in your browser." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M9 12a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2zm12 2.5 4-2.3v7.6l-4-2.3z' fill='white'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="index.html">
+    <span class="logo" aria-hidden="true"></span> Meetly
+  </a>
+  <nav class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Meetings that just <span>work</span>.</h1>
+      <p class="lead">Start or join a video meeting straight from your browser. No downloads, no account — your camera and mic stay on your device.</p>
+
+      <div class="actions">
+        <button id="newMeeting" class="btn btn-primary btn-lg">New meeting</button>
+        <form id="joinForm" class="join">
+          <input id="joinCode" type="text" inputmode="text" autocomplete="off"
+                 placeholder="Enter a meeting code or link" aria-label="Meeting code or link" />
+          <button class="btn btn-ghost" type="submit">Join</button>
+        </form>
+      </div>
+      <p class="hint">Tip: share the link your browser generates so others can join the same room.</p>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="tile t1"></div>
+      <div class="tile t2"></div>
+      <div class="tile t3"></div>
+      <div class="tile t4"></div>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <div class="card">
+      <h3>In your browser</h3>
+      <p>Runs on plain HTML/CSS/JS using the WebRTC APIs built into modern browsers. Nothing to install.</p>
+    </div>
+    <div class="card">
+      <h3>Your device, your media</h3>
+      <p>Camera and microphone are captured locally with <code>getUserMedia</code>. Preview and controls never leave your machine.</p>
+    </div>
+    <div class="card">
+      <h3>Screen sharing</h3>
+      <p>Share a tab, window, or your whole screen with one click, then switch back to your camera just as easily.</p>
+    </div>
+    <div class="card">
+      <h3>Static & portable</h3>
+      <p>Upload the folder to any host — GitHub Pages, Netlify, S3, Nginx. No backend required to run the room UI.</p>
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>Click “New meeting.”</strong> A room code is generated and you land in the meeting room with your camera preview.</li>
+      <li><strong>Share the link.</strong> Copy the room URL from inside the meeting and send it to whoever you want.</li>
+      <li><strong>Control your call.</strong> Mute, stop video, switch devices, share your screen, and chat — all from the toolbar.</li>
+    </ol>
+    <div class="note">
+      <strong>About connecting people together:</strong> real-time audio/video between separate devices needs a tiny
+      “signaling” server to introduce the browsers to each other. This site ships the full meeting room and single-device
+      experience with no backend. To connect two or more people live, point the room at a signaling server — see
+      <code>README.md</code> for a ~30-line example and where to plug it in.
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Meetly · a self-hosted video meeting starter. Built with the browser’s native WebRTC APIs.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
